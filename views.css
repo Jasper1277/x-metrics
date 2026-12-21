@@ -39,11 +39,11 @@ html[data-xv-hide~="repost"] [data-testid="retweet"] [data-testid="app-text-tran
 html[data-xv-hide~="repost"] [data-testid="unretweet"] [data-testid="app-text-transition-container"],
 html[data-xv-hide~="like"] [data-testid="like"] [data-testid="app-text-transition-container"],
 html[data-xv-hide~="like"] [data-testid="unlike"] [data-testid="app-text-transition-container"],
-html[data-xv-hide~="reply"] [data-engagement-action="reply"] .x-engagement-pill > span,
-html[data-xv-hide~="repost"] [data-engagement-action="retweet"] .x-engagement-pill > span,
-html[data-xv-hide~="repost"] [data-engagement-action="unretweet"] .x-engagement-pill > span,
-html[data-xv-hide~="like"] [data-engagement-action="like"] .x-engagement-pill > span,
-html[data-xv-hide~="like"] [data-engagement-action="unlike"] .x-engagement-pill > span,
+html[data-xv-hide~="reply"] [data-engagement-action="reply"] .x-engagement-pill > span:has(.x-animated-count-visual),
+html[data-xv-hide~="repost"] [data-engagement-action="retweet"] .x-engagement-pill > span:has(.x-animated-count-visual),
+html[data-xv-hide~="repost"] [data-engagement-action="unretweet"] .x-engagement-pill > span:has(.x-animated-count-visual),
+html[data-xv-hide~="like"] [data-engagement-action="like"] .x-engagement-pill > span:has(.x-animated-count-visual),
+html[data-xv-hide~="like"] [data-engagement-action="unlike"] .x-engagement-pill > span:has(.x-animated-count-visual),
 [data-xv-hid] {
   display: none !important;
 }
