@@ -1,0 +1,79 @@
+[data-x-home-views] {
+  display: flex;
+  flex: 1 1 0%;
+  min-width: min-content;
+  align-items: center;
+  box-sizing: border-box;
+  color: var(--xv-color, inherit);
+}
+
+[data-x-home-views] > button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+[data-x-home-views] svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+[data-x-home-views] > button > span {
+  font: 500 0.866667em/1.23 TwitterChirp, -apple-system, system-ui, sans-serif;
+}
+
+/* Hide X's native action-bar counts when the user turns them off. Driven by
+   an attribute on <html>, so Swift/X re-renders keep the setting applied. */
+html[data-xv-hide~="reply"] [data-testid="reply"] [data-testid="app-text-transition-container"],
+html[data-xv-hide~="repost"] [data-testid="retweet"] [data-testid="app-text-transition-container"],
+html[data-xv-hide~="repost"] [data-testid="unretweet"] [data-testid="app-text-transition-container"],
+html[data-xv-hide~="like"] [data-testid="like"] [data-testid="app-text-transition-container"],
+html[data-xv-hide~="like"] [data-testid="unlike"] [data-testid="app-text-transition-container"] {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  [data-x-home-views] > button { gap: 2px; }
+  [data-x-home-views] svg { width: 1.1em; }
+}
+
+[data-x-home-views] > [popover] {
+  position: fixed;
+  box-sizing: border-box;
+  overflow: hidden;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  padding: 7px 11px;
+  border-radius: 8px;
+  max-width: min(320px, calc(100vw - 16px));
+  background: #10141a;
+  color: white;
+  font: 12px/18px -apple-system, system-ui, sans-serif;
+  white-space: normal;
+  box-shadow: 0 3px 12px #0002;
+  cursor: default;
+}
+
+[data-x-home-views] > [popover] .xv-line {
+  display: block;
+}
+
+[data-x-home-views] > [popover] .xv-line + .xv-line {
+  margin-top: 2px;
+}
+
+[data-x-home-views] > [popover][data-dark] {
+  background: #414852;
+  box-shadow: inset 0 0 0 1px #ffffff1a, 0 3px 12px #0003;
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="optionsTitle">X Metrics</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 data-i18n="optionsTitle">Settings</h1>
+    <p class="lede" data-i18n="optionsLede"></p>
+  </header>
+
+  <section>
+    <h2 data-i18n="groupDisplay">Display</h2>
+    <label class="row">
+      <span class="text">
+        <strong data-i18n="langLabel"></strong>
+        <small data-i18n="langDesc"></small>
+      </span>
+      <select data-key="lang">
+        <option value="auto" data-i18n="langAuto"></option>
+        <option value="zh" data-i18n="langZh"></option>
+        <option value="en" data-i18n="langEn"></option>
+      </select>
+    </label>
+    <label class="row">
+      <span class="text">
+        <strong data-i18n="layoutLabel"></strong>
+        <small data-i18n="layoutDesc"></small>
+      </span>
+      <select data-key="layout">
+        <option value="separate" data-i18n="layoutSeparate"></option>
+        <option value="combined" data-i18n="layoutCombined"></option>
+      </select>
+    </label>
+    <label class="row">
+      <input type="checkbox" data-key="badge">
+      <span class="text">
+        <strong data-i18n="toggleBadge"></strong>
+        <small data-i18n="toggleBadgeDesc"></small>
+      </span>
+    </label>
+    <label class="row">
+      <input type="checkbox" data-key="velocity">
+      <span class="text">
+        <strong data-i18n="toggleVelocity"></strong>
+        <small data-i18n="toggleVelocityDesc"></small>
+      </span>
+    </label>
+    <label class="row">
+      <input type="checkbox" data-key="engagement">
+      <span class="text">
+        <strong data-i18n="toggleEngagement"></strong>
+        <small data-i18n="toggleEngagementDesc"></small>
+      </span>
+    </label>
+    <label class="row">
+      <input type="checkbox" data-key="breakout">
+      <span class="text">
+        <strong data-i18n="toggleBreakout"></strong>
+        <small data-i18n="toggleBreakoutDesc"></small>
+      </span>
+    </label>
+  </section>
+
+  <section>
+    <h2 data-i18n="groupHide">Hide native counts</h2>
+    <label class="row">
+      <input type="checkbox" data-key="hideReplies">
+      <span class="text">
+        <strong data-i18n="toggleHideReplies"></strong>
+        <small data-i18n="toggleHideRepliesDesc"></small>
+      </span>
+    </label>
+    <label class="row">
+      <input type="checkbox" data-key="hideReposts">
+      <span class="text">
+        <strong data-i18n="toggleHideReposts"></strong>
+        <small data-i18n="toggleHideRepostsDesc"></small>
+      </span>
+    </label>
+    <label class="row">
+      <input type="checkbox" data-key="hideLikes">
+      <span class="text">
+        <strong data-i18n="toggleHideLikes"></strong>
+        <small data-i18n="toggleHideLikesDesc"></small>
+      </span>
+    </label>
+  </section>
+
+  <section>
+    <h2 data-i18n="groupColor">Icon color</h2>
+    <p class="hint" data-i18n="colorHint"></p>
+    <div class="swatches" role="radiogroup">
+      <button type="button" class="swatch" data-color="native" role="radio">
+        <span class="chip chip-native"></span>
+        <span data-i18n="colorNative"></span>
+      </button>
+      <button type="button" class="swatch" data-color="#6554ce" role="radio">
+        <span class="chip" style="--chip:#6554ce"></span>
+        <span data-i18n="colorPurple"></span>
+      </button>
+      <button type="button" class="swatch" data-color="#1d9bf0" role="radio">
+        <span class="chip" style="--chip:#1d9bf0"></span>
+        <span data-i18n="colorBlue"></span>
+      </button>
+      <button type="button" class="swatch" data-color="#00ba7c" role="radio">
+        <span class="chip" style="--chip:#00ba7c"></span>
+        <span data-i18n="colorGreen"></span>
+      </button>
+      <button type="button" class="swatch" data-color="#ff7a00" role="radio">
+        <span class="chip" style="--chip:#ff7a00"></span>
+        <span data-i18n="colorOrange"></span>
+      </button>
+      <button type="button" class="swatch" data-color="#f4212e" role="radio">
+        <span class="chip" style="--chip:#f4212e"></span>
+        <span data-i18n="colorRed"></span>
+      </button>
+    </div>
+    <label class="row custom">
+      <input type="color" data-color-input>
+      <span class="text">
+        <strong data-i18n="colorCustom"></strong>
+        <small data-i18n="colorCustomDesc"></small>
+      </span>
+    </label>
+  </section>
+
+  <section>
+    <h2 data-i18n="groupData">Data</h2>
+    <label class="row">
+      <input type="checkbox" data-key="cache">
+      <span class="text">
+        <strong data-i18n="toggleCache"></strong>
+        <small data-i18n="toggleCacheDesc"></small>
+      </span>
+    </label>
+    <label class="row">
+      <span class="text">
+        <strong data-i18n="windowLabel"></strong>
+        <small data-i18n="windowDesc"></small>
+      </span>
+      <select data-key="ageLimit">
+        <option value="48" data-i18n="window48"></option>
+        <option value="168" data-i18n="window168"></option>
+        <option value="720" data-i18n="window720"></option>
+        <option value="0" data-i18n="windowNever"></option>
+      </select>
+    </label>
+  </section>
+
+  <footer>
+    <button type="button" id="reset" data-i18n="reset"></button>
+    <span id="status" role="status" aria-live="polite"></span>
+    <a class="author" href="https://x.com/JasperDai999" target="_blank" rel="noopener noreferrer" data-i18n="author">作者主页</a>
+  </footer>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
