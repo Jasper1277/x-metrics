@@ -81,8 +81,36 @@
   ask();
   setTimeout(() => { if (!configured) ask(); }, 800);
 
-  // Hide native action-bar counts that the user turned off. Purely CSS-driven
-  // from an attribute on <html>, so React re-renders cannot undo it.
+  // Hide native action-bar counts that the user turned off. Two mechanisms:
+  // an attribute on <html> for the classic markup, plus a per-node marker for
+  // current markup where the count is a plain text span with no test id.
+  const HIDE_PARTS = [
+    ['hideReplies', ['[data-testid="reply"]', '[data-engagement-action="reply"]']],
+    ['hideReposts', ['[data-testid="retweet"]', '[data-testid="unretweet"]',
+      '[data-engagement-action="retweet"]', '[data-engagement-action="unretweet"]']],
+    ['hideLikes', ['[data-testid="like"]', '[data-testid="unlike"]',
+      '[data-engagement-action="like"]', '[data-engagement-action="unlike"]']]
+  ];
+  const COUNT_TEXT = /^[\d.,]+\s*(?:[KMBkmb]|万|千|亿)?$/;
+
+  // The count is a text node inside the action button; hide the nearest
+  // ancestor that still has no icon inside it, so the glyph and hit area stay.
+  function countHolder(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.nodeValue.trim();
+      if (!text || !COUNT_TEXT.test(text)) continue;
+      let el = node.parentElement;
+      if (!el || el === root) continue;
+      while (el.parentElement && el.parentElement !== root &&
+             !el.parentElement.querySelector('svg')) {
+        el = el.parentElement;
+      }
+      return el;
+    }
+    return null;
+  }
+
   function applyHide() {
     const hidden = [];
     if (settings.hideReplies) hidden.push('reply');
@@ -90,6 +118,21 @@
     if (settings.hideLikes) hidden.push('like');
     if (hidden.length) document.documentElement.dataset.xvHide = hidden.join(' ');
     else delete document.documentElement.dataset.xvHide;
+
+    if (!hidden.length) {
+      for (const el of document.querySelectorAll('[data-xv-hid]')) delete el.dataset.xvHid;
+      return;
+    }
+    for (const [key, ids] of HIDE_PARTS) {
+      for (const selector of ids) {
+        for (const button of document.querySelectorAll(selector)) {
+          const holder = countHolder(button);
+          if (!holder) continue;
+          if (settings[key]) holder.dataset.xvHid = '';
+          else delete holder.dataset.xvHid;
+        }
+      }
+    }
   }
 
   // -------------------------------------------------------------- local cache
@@ -473,12 +516,14 @@
     pending = true;
     requestAnimationFrame(() => {
       pending = false;
+      applyHide();
       document.querySelectorAll('article').forEach(render);
     });
   }
 
   function actionSlot(article) {
-    const like = article.querySelector('[data-testid="like"], [data-testid="unlike"]');
+    const like = article.querySelector('[data-testid="like"], [data-testid="unlike"],\
+    [data-engagement-action="like"], [data-engagement-action="unlike"]');
     const group = like?.closest('[role="group"]');
     if (group) return Array.from(group.children).find(el => el.contains(like));
     // New X layout: three separate action cells followed by a tools cluster.
